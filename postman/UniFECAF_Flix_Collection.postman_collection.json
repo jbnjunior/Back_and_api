@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "UniFECAF Flix API",
+    "description": "Collection completa para testar a API de controle de filmes UniFECAF Flix",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": [""]
+        },
+        "description": "Verifica se a API está online e retorna informações básicas"
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Todos os Filmes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/controle-filmes/filme",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "controle-filmes", "filme"]
+        },
+        "description": "Retorna a lista completa de todos os filmes cadastrados no banco de dados"
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Filme por ID - Existente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/controle-filmes/filme/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "controle-filmes", "filme", "1"]
+        },
+        "description": "Busca um filme específico pelo ID (exemplo: Matrix - ID 1)"
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Filme por ID - Não Existente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/controle-filmes/filme/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "controle-filmes", "filme", "999"]
+        },
+        "description": "Testa o comportamento quando o ID não existe (deve retornar 404)"
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Filme por ID - Inválido",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/controle-filmes/filme/abc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "controle-filmes", "filme", "abc"]
+        },
+        "description": "Testa validação com ID inválido (deve retornar 400)"
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar Filmes - Por Nome Completo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/controle-filmes/filtro/filme?nome=Matrix",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "controle-filmes", "filtro", "filme"],
+          "query": [
+            {
+              "key": "nome",
+              "value": "Matrix",
+              "description": "Nome completo do filme"
+            }
+          ]
+        },
+        "description": "Filtra filmes pelo nome completo"
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar Filmes - Por Nome Parcial",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/controle-filmes/filtro/filme?nome=Senhor",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "controle-filmes", "filtro", "filme"],
+          "query": [
+            {
+              "key": "nome",
+              "value": "Senhor",
+              "description": "Parte do nome do filme"
+            }
+          ]
+        },
+        "description": "Filtra filmes por parte do nome"
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar Filmes - Por Sinopse",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/controle-filmes/filtro/filme?nome=espaço",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "controle-filmes", "filtro", "filme"],
+          "query": [
+            {
+              "key": "nome",
+              "value": "espaço",
+              "description": "Termo que aparece na sinopse"
+            }
+          ]
+        },
+        "description": "Filtra filmes por termos da sinopse (ex: 'espaço' retorna Interestelar)"
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar Filmes - Sem Resultados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/controle-filmes/filtro/filme?nome=XYZ123",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "controle-filmes", "filtro", "filme"],
+          "query": [
+            {
+              "key": "nome",
+              "value": "XYZ123",
+              "description": "Termo que não existe"
+            }
+          ]
+        },
+        "description": "Testa filtro que não retorna resultados"
+      },
+      "response": []
+    },
+    {
+      "name": "Filtrar Filmes - Sem Parâmetro",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/v1/controle-filmes/filtro/filme",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["v1", "controle-filmes", "filtro", "filme"]
+        },
+        "description": "Testa validação quando o parâmetro nome não é fornecido (deve retornar 400)"
+      },
+      "response": []
+    },
+    {
+      "name": "Rota Não Encontrada",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/rota-inexistente",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["rota-inexistente"]
+        },
+        "description": "Testa o tratamento de rotas não existentes (deve retornar 404)"
+      },
+      "response": []
+    }
+  ]
+}
